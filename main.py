@@ -1,11 +1,8 @@
 import json,os,re
 W=re.compile(r"[^\W_]+")
 def N(t):
- r=[]
- for w in W.findall(t):
-  if w[0].isupper() and w!="I" and w not in r:r.append(w)
- return r
-os.makedirs("/output",exist_ok=True)
+ return list(dict.fromkeys(w for w in W.findall(t) if w[0].isupper() and w!="I"))
+os.makedirs("/output",511,True)
 for f in os.listdir("/input"):
  if f.endswith(".in"):
   c=json.load(open("/input/"+f,encoding="utf-8"))
