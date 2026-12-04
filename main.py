@@ -1,10 +1,10 @@
 import json,os,re
 W=re.compile(r"[^\W_]+")
-M={"happy":"yay","sad":"hug","tired":"nap","anxious":"calm","angry":"vent","excited":"hype","lonely":"alone","bored":"game"}
+M={"bored":"game","happy":"yay","sad":"hug","tired":"nap","anxious":"calm","angry":"vent","excited":"hype","lonely":"alone"}
 def N(t):
  r=[]
- for w in W.findall(t):
-  if w[0].isupper() and w!="I" and w not in r:r.append(w)
+ for v in W.findall(t):
+  if v[0].isupper() and v!="I" and v not in r:r.append(v)
  return r
 os.makedirs("/output",exist_ok=True)
 for f in os.listdir("/input"):
